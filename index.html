@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huellitas Alegres</title>
+  <link
+    rel="icon"
+    href="imagenes_huellitas_alegres/huellitas-alegres-logo.png"
+    type="image/png"
+  />
+
+  <!-- Meta para SEO -->
+  <meta
+    name="description"
+    content="Clínica Veterinaria Huellitas Alegres - Cuidamos a tu mascota las 24 horas del día."
+  />
+  <meta
+    name="keywords"
+    content="veterinaria, mascotas, salud animal, atención veterinaria, clínica veterinaria, Huellitas Alegres"
+  />
+  <meta name="author" content="Huellitas Alegres" />
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome para el ícono de WhatsApp -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <style>
+    /* Texto centrado */
+    h1,
+    h2,
+    h5 {
+      text-align: center;
+    }
+
+    /* Botón flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+
+    .whatsapp-float i {
+      margin-top: 15px;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #128c7e;
+    }
+
+    /* Botón agendar */
+    .button_1 {
+      background-color: #25d366;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .button_1:hover {
+      background-color: #128c7e;
+    }
+
+    /* Servicios */
+    .contenedor-servicios {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 5%;
+    }
+
+    .servicio {
+      text-align: center;
+      width: 320px;
+      cursor: pointer;
+    }
+
+    .servicio img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .servicio img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .servicio h3 {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .servicio p {
+      font-size: 15px;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      color: #555;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    /* Estilos del modal */
+    .modal {
+      display: none; /* Oculto por defecto */
+      position: fixed;
+      z-index: 2000;
+      padding-top: 100px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-contenido {
+      background-color: #fff;
+      margin: auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .cerrar {
+      color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .cerrar:hover {
+      color: black;
+    }
+
+    /* Estilo para la sección del mapa */
+    .mapa-seccion {
+      margin: 60px auto 40px auto;
+      max-width: 700px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .mapa-seccion h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: #333;
+      font-weight: 700;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .mapa-seccion iframe {
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      width: 100%;
+      height: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .mapa-seccion iframe:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .servicio {
+        width: 90%;
+      }
+      .servicio img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img
+      src="imagenes_huellitas_alegres/Diseño sin título.png"
+      alt="Logo de Huellitas Alegres"
+      width="100%"
+    />
+  </header>
+
+  <main>
+    <section class="contenido-principal">
+      <div class="texto">
+        <h1>Clínica Veterinaria</h1>
+        <h2>
+          Contamos con un equipo profesional en todas las especialidades que
+          necesita tu mascota
+        </h2>
+        <h5>
+          Cuidamos a tu compañero favorito las 24 horas del día, los 7 días de
+          la semana. Para nosotros, la salud de tu mascota es nuestra prioridad.
+        </h5>
+      </div>
+      <img
+        src="imagenes_huellitas_alegres/Post de Instagram Dia del Médico Veterinario Moderno Blanco y Verde (4).jpg"
+        alt="Doctora veterinaria"
+        width="100%"
+      />
+    </section>
+    <!-- Texto y botón agendar -->
+<div style="text-align: center; margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto; padding: 0 15px;">
+  <p style="font-size: 22px; font-weight: 700; color: #2c3e50; margin-bottom: 8px; line-height: 1.2;">
+    Ve un Paso por Delante de la Enfermedad
+  </p>
+  <p style="font-size: 16px; color: #555; margin-bottom: 20px; line-height: 1.4;">
+    Tranquilidad para usted y tu mascota. Obtén atención prioritaria y un servicio veterinario siempre a tu disposición. Atención integral y controles de rutina para tus mascotas.
+  </p>
+  <a href="https://wa.me/573142987666?text=Hola%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota" target="_blank">
+    <button class="button_1">AGENDAR CITA</button>
+  </a>
+</div>
+
+  
+
+    <!-- Servicios -->
+    <h2>Nuestros Servicios</h2>
+    <div class="contenedor-servicios">
+      <div class="servicio" data-modal="modal1">
+        <img
+          src="imagenes_seccion_servicios/Cirugia-veterinaria.webp"
+          alt="Cirugía veterinaria"
+        />
+        <h3>Cirugía Veterinaria</h3>
+        <p>Procedimientos seguros y cuidados especializados para tu mascota.</p>
+      </div>
+      <div class="servicio" data-modal="modal2">
+        <img
+          src="imagenes_seccion_servicios/perro-en-peluqueria-canina.jpg"
+          alt="Peluquería canina"
+        />
+        <h3>Peluquería Canina</h3>
+        <p>
+          Baños, cortes y cuidados estéticos para mantener a tu perro saludable y
+          feliz.
+        </p>
+      </div>
+      <div class="servicio" data-modal="modal3">
+        <img
+          src="imagenes_seccion_servicios/veterinaria_servicios1.webp"
+          alt="Consulta veterinaria"
+        />
+        <h3>Consulta Veterinaria</h3>
+        <p>Atención médica profesional para prevenir y tratar enfermedades.</p>
+      </div>
+      <div class="servicio" data-modal="modal4">
+        <img
+          src="imagenes_seccion_servicios/veterinaria_servicios3.jpeg"
+          alt="Atención preventiva"
+        />
+        <h3>Atención Preventiva</h3>
+        <p>Vacunación, desparasitación y revisiones para una vida saludable.</p>
+      </div>
+    </div>
+
+    <!-- MODALES -->
+    <div id="modal1" class="modal">
+      <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2>Cirugía Veterinaria</h2>
+        <p>
+          Realizamos cirugías con anestesia segura y equipo especializado para
+          garantizar la salud y bienestar de tu mascota.
+        </p>
+      </div>
+    </div>
+
+    <div id="modal2" class="modal">
+      <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2>Peluquería Canina</h2>
+        <p>
+          Ofrecemos cortes, baños medicados y limpieza profunda para que tu
+          mascota luzca siempre feliz y saludable.
+        </p>
+      </div>
+    </div>
+
+    <div id="modal3" class="modal">
+      <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2>Consulta Veterinaria</h2>
+        <p>
+          Diagnóstico y tratamiento para cualquier problema de salud que
+          presente tu mascota, con atención personalizada.
+        </p>
+      </div>
+    </div>
+
+    <div id="modal4" class="modal">
+      <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h2>Atención Preventiva</h2>
+        <p>
+          Programas de vacunación, control de parásitos y revisiones regulares
+          para prevenir enfermedades.
+        </p>
+      </div>
+    </div>
+
+    
+    <!-- Sección mapa mejorada -->
+    <section class="mapa-seccion" aria-label="Mapa de ubicación de Clínica Veterinaria Huellitas Alegres">
+      <h2>Encuéntranos aquí</h2>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!3m2!1ses-419!2sco!4v1754651567427!5m2!1ses-419!2sco!6m8!1m7!1sIWBzd9-oGE1rfjYaBWwxNg!2m2!1d6.246249889581864!2d-75.5624180947312!3f3.5973643648678717!4f-3.323708483665442!5f0.7820865974627469" 
+        title="Mapa de ubicación de Clínica Veterinaria Huellitas Alegres"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </section>
+  </main>
+
+  <!-- Imagen final -->
+  <img
+    src="imagenes_huellitas_alegres/huellitas_alegres.jpg"
+    alt="Formas de contacto"
+    width="100%"
+  />
+
+  <!-- Footer -->
+  <footer>Creado por: Cesar David</footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const servicios = document.querySelectorAll(".servicio");
+      const modales = document.querySelectorAll(".modal");
+      const botonesCerrar = document.querySelectorAll(".cerrar");
+
+      // Abrir modal
+      servicios.forEach((servicio) => {
+        servicio.addEventListener("click", () => {
+          const idModal = servicio.getAttribute("data-modal");
+          document.getElementById(idModal).style.display = "block";
+        });
+      });
+
+      // Cerrar modal al hacer clic en la X
+      botonesCerrar.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.closest(".modal").style.display = "none";
+        });
+      });
+
+      // Cerrar modal al hacer clic fuera del contenido
+      window.addEventListener("click", (e) => {
+        modales.forEach((modal) => {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+  <!-- Botón flotante de WhatsApp -->
+<a
+  href="https://wa.me/573142987666"
+  class="whatsapp-float"
+  target="_blank"
+  title="Chatea con nosotros por WhatsApp"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
+</body>
+</html>
